@@ -93,72 +93,72 @@ export default function Home() {
       <Header activePage="home" />
 
       {/* Hero Section */}
-      <section className="min-h-screen flex items-center justify-center px-6 pt-20">
+      <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 pt-20">
         <div className="max-w-5xl w-full">
-          <div className="text-center mb-16">
-            <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+          <div className="text-center mb-12 sm:mb-16">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
               Hi, I'm Ajay
             </h1>
-            <h2 className="text-3xl md:text-4xl text-gray-400 mb-8 font-light">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-400 mb-6 sm:mb-8 font-light">
               Full Stack Developer
             </h2>
-            <p className="text-xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-gray-400 mb-8 sm:mb-12 max-w-3xl mx-auto leading-relaxed px-2">
               I build production-ready web systems with a strong focus on full-stack development, 
               modern technologies, and clean interfaces that scale.
             </p>
-            <div className="flex flex-wrap gap-3 justify-center mb-12">
+            <div className="flex flex-wrap gap-2 sm:gap-3 justify-center mb-8 sm:mb-12">
               {['Next.js', 'TypeScript', 'Javascript', 'React', 'Node.js', 'MongoDB', 'AWS', 'Docker'].map((tech) => (
-                <span key={tech} className="px-4 py-2 bg-gray-900 border border-gray-800 rounded-full text-sm font-medium text-gray-300 hover:border-gray-600 transition-colors">
+                <span key={tech} className="px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-900 border border-gray-800 rounded-full text-xs sm:text-sm font-medium text-gray-300 hover:border-gray-600 transition-colors">
                   {tech}
                 </span>
               ))}
             </div>
-            <div className="flex gap-6 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center">
               <a 
                 href="/AJAY_ACHHANE_CV.pdf" 
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-4 bg-white text-black rounded-lg hover:bg-gray-200 transition-all transform hover:scale-105 flex items-center gap-2 font-medium"
+                className="px-6 sm:px-8 py-3 sm:py-4 bg-white text-black rounded-lg hover:bg-gray-200 transition-all transform hover:scale-105 flex items-center justify-center gap-2 font-medium text-sm sm:text-base"
               >
-                <Download className="w-5 h-5" />
+                <Download className="w-4 h-4 sm:w-5 sm:h-5" />
                 Resume / CV
               </a>
-              <button 
-                className="px-8 py-4 border border-gray-600 rounded-lg hover:bg-gray-900 transition-all transform hover:scale-105 flex items-center gap-2 font-medium"
-                onClick={(e) => e.preventDefault()}
-              >
-                Get in touch
-                <ArrowRight className="w-5 h-5" />
-              </button>
+              <a
+  href="mailto:ajayachhane1122@gmail.com?subject=Contact%20from%20Portfolio&body=Hello%20Ajay,%0A%0AI%20would%20like%20to%20connect%20with%20you."
+  className="px-6 sm:px-8 py-3 sm:py-4 border border-gray-600 rounded-lg hover:bg-gray-900 transition-all transform hover:scale-105 flex items-center justify-center gap-2 font-medium text-sm sm:text-base"
+>
+  Get in touch
+  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+</a>
             </div>
           </div>
 
           {/* GitHub Activity */}
-          <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-8 backdrop-blur-sm">
-            <h3 className="text-2xl font-semibold mb-4 flex items-center gap-3 text-white">
-              <Github className="w-6 h-6" />
+          <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-4 sm:p-6 lg:p-8 backdrop-blur-sm">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4 flex items-center gap-3 text-white">
+              <Github className="w-5 h-5 sm:w-6 sm:h-6" />
               GitHub Activity
             </h3>
-            <p className="text-gray-400 mb-6">ajay-achhane's coding journey over the past year</p>
+            <p className="text-gray-400 mb-4 sm:mb-6 text-sm sm:text-base">ajay-achhane's coding journey over the past year</p>
             
             {loading ? (
-              <div className="mt-6 h-40 bg-black/50 rounded-lg border border-gray-700 flex items-center justify-center text-gray-400">
+              <div className="mt-4 sm:mt-6 h-32 sm:h-40 bg-black/50 rounded-lg border border-gray-700 flex items-center justify-center text-gray-400">
                 <div className="text-center">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-400 mx-auto mb-3"></div>
-                  <p>Loading GitHub activity...</p>
+                  <div className="animate-spin rounded-full h-6 w-6 sm:h-8 sm:w-8 border-b-2 border-gray-400 mx-auto mb-2 sm:mb-3"></div>
+                  <p className="text-xs sm:text-sm">Loading GitHub activity...</p>
                 </div>
               </div>
             ) : (
-              <div className="mt-6">
-                <div className="overflow-x-auto">
-                  <div className="inline-block min-w-full">
-                    <div className="flex gap-1">
+              <div className="mt-4 sm:mt-6">
+                <div className="overflow-x-auto -mx-2 sm:mx-0">
+                  <div className="inline-block min-w-full px-2 sm:px-0">
+                    <div className="flex gap-0.5 sm:gap-1 justify-center">
                       {getWeeks().slice(-52).map((week, weekIndex) => (
-                        <div key={weekIndex} className="flex flex-col gap-1">
+                        <div key={weekIndex} className="flex flex-col gap-0.5 sm:gap-1">
                           {week.map((day: any, dayIndex: number) => (
                             <div
                               key={dayIndex}
-                              className={`w-3 h-3 rounded-sm ${getContributionColor(day.count)} hover:ring-2 hover:ring-gray-600 transition-all cursor-pointer`}
+                              className={`w-2 h-2 sm:w-3 sm:h-3 rounded-sm ${getContributionColor(day.count)} hover:ring-1 sm:hover:ring-2 hover:ring-gray-600 transition-all cursor-pointer`}
                               title={`${day.date}: ${day.count} contributions`}
                             />
                           ))}
@@ -168,20 +168,20 @@ export default function Home() {
                   </div>
                 </div>
                 
-                <div className="mt-4 flex items-center justify-between text-xs text-gray-400">
+                <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-0 text-xs text-gray-400">
                   <div className="flex items-center gap-2">
-                    <span>Less</span>
-                    <div className="flex gap-1">
-                      <div className="w-3 h-3 bg-gray-800 rounded-sm"></div>
-                      <div className="w-3 h-3 bg-green-900 rounded-sm"></div>
-                      <div className="w-3 h-3 bg-green-700 rounded-sm"></div>
-                      <div className="w-3 h-3 bg-green-500 rounded-sm"></div>
-                      <div className="w-3 h-3 bg-green-300 rounded-sm"></div>
+                    <span className="text-xs">Less</span>
+                    <div className="flex gap-0.5 sm:gap-1">
+                      <div className="w-2 h-2 sm:w-3 sm:h-3 bg-gray-800 rounded-sm"></div>
+                      <div className="w-2 h-2 sm:w-3 sm:h-3 bg-green-900 rounded-sm"></div>
+                      <div className="w-2 h-2 sm:w-3 sm:h-3 bg-green-700 rounded-sm"></div>
+                      <div className="w-2 h-2 sm:w-3 sm:h-3 bg-green-500 rounded-sm"></div>
+                      <div className="w-2 h-2 sm:w-3 sm:h-3 bg-green-300 rounded-sm"></div>
                     </div>
-                    <span>More</span>
+                    <span className="text-xs">More</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Github className="w-4 h-4" />
+                    <Github className="w-3 h-3 sm:w-4 sm:h-4" />
                     <a 
                       href="https://github.com/Ajay-Achhane" 
                       target="_blank" 
