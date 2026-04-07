@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
 interface HeaderProps {
@@ -10,6 +11,7 @@ interface HeaderProps {
 
 export default function Header({ activePage }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const router = useRouter()
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
@@ -120,7 +122,7 @@ export default function Header({ activePage }: HeaderProps) {
 
         {/* Menu Content */}
         <div
-          className={`absolute right-0 top-14 sm:top-16 h-[calc(100%-3.5rem)] sm:h-[calc(100%-4rem)] w-72 sm:w-80 bg-black border-l border-gray-800 shadow-xl transition-transform duration-300 ease-in-out ${
+          className={`absolute right-0 top-14 sm:top-16 h-[calc(100%-3.5rem)] sm:h-[calc(100%-4rem)] w-72 sm:w-80 bg-black/95 backdrop-blur-xl border-l border-gray-800 shadow-2xl transition-transform duration-300 ease-in-out ${
             isMenuOpen
               ? 'translate-x-0'
               : 'translate-x-full'
@@ -129,22 +131,8 @@ export default function Header({ activePage }: HeaderProps) {
 
           <div className="flex flex-col p-4 sm:p-6 space-y-4 sm:space-y-6 overflow-y-auto h-full">
 
-            {/* Close Button */}
-            <button
-              onClick={(e) => {
-                e.preventDefault()
-                e.stopPropagation()
-                closeMenu()
-              }}
-              className="absolute top-3 sm:top-4 right-3 sm:right-4 text-gray-400 hover:text-white transition-colors p-1 z-10"
-              aria-label="Close menu"
-              type="button"
-            >
-              <X className="w-5 h-5 sm:w-6 sm:h-6" />
-            </button>
-
             {/* Navigation */}
-            <nav className="flex flex-col space-y-3 sm:space-y-4 mt-8 sm:mt-10">
+            <nav className="flex flex-col space-y-2 sm:space-y-3 mt-8 sm:mt-10">
 
               {/* Home */}
               <Link
@@ -152,19 +140,24 @@ export default function Header({ activePage }: HeaderProps) {
                 onClick={(e) => {
                   e.preventDefault()
                   closeMenu()
-                  window.location.href = '/'
+                  router.push('/')
                 }}
-                className={`text-base sm:text-lg font-bold transition-colors py-3 sm:py-4 px-4 sm:px-6 rounded-lg hover:bg-gray-800 border ${
+                className={`text-base sm:text-lg font-medium transition-all duration-200 py-2.5 sm:py-3 px-4 sm:px-6 rounded-xl hover:bg-gray-800 border-2 ${
                   activePage === 'home'
-                    ? 'text-white border-white'
-                    : 'text-gray-300 border-gray-600'
+                    ? 'text-white bg-white/10 border-white/50 shadow-lg shadow-white/10'
+                    : 'text-gray-300 border-gray-700 hover:border-gray-600'
                 }`}
               >
-                Home
+                <div className="flex items-center justify-between">
+                  <span>Home</span>
+                  {activePage === 'home' && (
+                    <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  )}
+                </div>
               </Link>
 
               {/* Divider */}
-              <div className="h-px bg-gray-700"></div>
+              <div className="h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent my-2"></div>
 
               {/* Skills */}
               <Link
@@ -172,15 +165,20 @@ export default function Header({ activePage }: HeaderProps) {
                 onClick={(e) => {
                   e.preventDefault()
                   closeMenu()
-                  window.location.href = '/skills'
+                  router.push('/skills')
                 }}
-                className={`text-base sm:text-lg font-medium transition-colors py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg hover:bg-gray-800 ${
+                className={`text-base sm:text-lg font-medium transition-all duration-200 py-2.5 sm:py-3 px-4 sm:px-6 rounded-xl hover:bg-gray-800 border-2 ${
                   activePage === 'skills'
-                    ? 'text-white'
-                    : 'text-gray-300'
+                    ? 'text-white bg-white/10 border-white/50 shadow-lg shadow-white/10'
+                    : 'text-gray-300 border-gray-700 hover:border-gray-600'
                 }`}
               >
-                Skills
+                <div className="flex items-center justify-between">
+                  <span>Skills</span>
+                  {activePage === 'skills' && (
+                    <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  )}
+                </div>
               </Link>
 
               {/* About */}
@@ -189,15 +187,20 @@ export default function Header({ activePage }: HeaderProps) {
                 onClick={(e) => {
                   e.preventDefault()
                   closeMenu()
-                  window.location.href = '/about'
+                  router.push('/about')
                 }}
-                className={`text-base sm:text-lg font-medium transition-colors py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg hover:bg-gray-800 ${
+                className={`text-base sm:text-lg font-medium transition-all duration-200 py-2.5 sm:py-3 px-4 sm:px-6 rounded-xl hover:bg-gray-800 border-2 ${
                   activePage === 'about'
-                    ? 'text-white'
-                    : 'text-gray-300'
+                    ? 'text-white bg-white/10 border-white/50 shadow-lg shadow-white/10'
+                    : 'text-gray-300 border-gray-700 hover:border-gray-600'
                 }`}
               >
-                About
+                <div className="flex items-center justify-between">
+                  <span>About</span>
+                  {activePage === 'about' && (
+                    <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  )}
+                </div>
               </Link>
 
               {/* Projects */}
@@ -206,18 +209,31 @@ export default function Header({ activePage }: HeaderProps) {
                 onClick={(e) => {
                   e.preventDefault()
                   closeMenu()
-                  window.location.href = '/projects'
+                  router.push('/projects')
                 }}
-                className={`text-base sm:text-lg font-medium transition-colors py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg hover:bg-gray-800 ${
+                className={`text-base sm:text-lg font-medium transition-all duration-200 py-2.5 sm:py-3 px-4 sm:px-6 rounded-xl hover:bg-gray-800 border-2 ${
                   activePage === 'projects'
-                    ? 'text-white'
-                    : 'text-gray-300'
+                    ? 'text-white bg-white/10 border-white/50 shadow-lg shadow-white/10'
+                    : 'text-gray-300 border-gray-700 hover:border-gray-600'
                 }`}
               >
-                Projects
+                <div className="flex items-center justify-between">
+                  <span>Projects</span>
+                  {activePage === 'projects' && (
+                    <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  )}
+                </div>
               </Link>
 
             </nav>
+
+            {/* Menu Footer */}
+            <div className="mt-auto pt-6 border-t border-gray-800">
+              <div className="flex items-center justify-between text-xs sm:text-sm text-gray-400">
+                <span>© 2026 Ajay</span>
+                <span>Portfolio v1.0</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
