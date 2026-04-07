@@ -12,12 +12,10 @@ export default function Header({ activePage }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const toggleMenu = () => {
-    console.log('Menu toggled, current state:', isMenuOpen)
     setIsMenuOpen(!isMenuOpen)
   }
 
   const closeMenu = () => {
-    console.log('Menu closed')
     setIsMenuOpen(false)
   }
 
