@@ -30,9 +30,16 @@ export default function Header({ activePage }: HeaderProps) {
           {/* Logo */}
           <Link
             href="/"
-            className="text-xl sm:text-2xl font-bold text-white hover:text-gray-300 transition-colors"
+            className="flex items-center space-x-2 sm:space-x-3 hover:opacity-80 transition-opacity"
           >
-            Ajay
+            <img 
+              src="/assets/logo.jpeg" 
+              alt="Ajay Logo" 
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover"
+            />
+            {/* <span className="text-xl sm:text-2xl font-bold text-white hover:text-gray-300 transition-colors">
+              Ajay
+            </span> */}
           </Link>
 
           {/* Desktop Navigation */}

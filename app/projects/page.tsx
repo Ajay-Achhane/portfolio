@@ -10,11 +10,10 @@ export default function ProjectsPage() {
       description:
         'A social networking platform connecting users and businesses through short videos, reels, and live content with role-based access and engagement features.',
       tech: ['Node.js', 'Express', 'MySQL', 'Sequelize'],
-      github: '#',
-      demo: '#',
       category: 'Backend Development',
       status: 'Production',
       image: '/assets/avloca.png',
+      demo: 'https://apps.apple.com/in/app/avloca/id6758076954',
 
       features: [
         'Role-based access (Admin, Business, User)',
@@ -31,7 +30,7 @@ export default function ProjectsPage() {
         'A football-based social platform enabling users to interact via live match chats, post videos, and connect with football communities.',
       tech: ['Node.js', 'Express', 'MySQL'],
       github: '#',
-      demo: '#',
+      demo: 'https://apps.apple.com/in/app/iqons/id6745962114',
       category: 'Backend Development',
       status: 'Live',
       image: '/assets/iqons.png',
@@ -51,7 +50,7 @@ export default function ProjectsPage() {
         'Backend system supporting live football and basketball scores with analytics, player stats, and real-time updates.',
       tech: ['Node.js', 'Express', 'MySQL', 'Sports APIs'],
       github: '#',
-      demo: '#',
+      demo: 'https://kickscore.ng/',
       category: 'Sports Analytics',
       status: 'Production',
       image: '/assets/kickscoreApp.png',
@@ -233,13 +232,13 @@ export default function ProjectsPage() {
                     {/* Links */}
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-gray-800">
 
-                      <a
+                      {/* <a
                         href={project.github}
                         className="inline-flex items-center justify-center gap-2 text-gray-400 hover:text-white transition-colors text-xs sm:text-sm font-medium"
                       >
                         <Github className="w-3 h-3 sm:w-4 sm:h-4" />
                         View Code
-                      </a>
+                      </a> */}
 
                       <a
                         href={project.demo}

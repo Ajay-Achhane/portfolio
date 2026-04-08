@@ -96,6 +96,14 @@ export default function Home() {
       <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 pt-20">
         <div className="max-w-5xl w-full">
           <div className="text-center mb-12 sm:mb-16">
+            {/* Logo */}
+            <div className="mb-6 sm:mb-8">
+              <img 
+                src="/assets/logo.jpeg" 
+                alt="Ajay Logo" 
+                className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 lg:w-50 lg:h-50 rounded-full mx-auto object-cover border-4 border-gray-800 shadow-2xl shadow-white/10"
+              />
+            </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
               Hi, I'm Ajay
             </h1>
@@ -107,7 +115,7 @@ export default function Home() {
               modern technologies, and clean interfaces that scale.
             </p>
             <div className="flex flex-wrap gap-2 sm:gap-3 justify-center mb-8 sm:mb-12">
-              {['Next.js', 'TypeScript', 'Javascript', 'React', 'Node.js', 'MongoDB', 'AWS', 'Docker'].map((tech) => (
+              {['Node.js', 'MongoDB','My SQL', 'TypeScript', 'Javascript', 'React','AWS', 'Docker','Next.js'].map((tech) => (
                 <span key={tech} className="px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-900 border border-gray-800 rounded-full text-xs sm:text-sm font-medium text-gray-300 hover:border-gray-600 transition-colors">
                   {tech}
                 </span>
