@@ -67,7 +67,15 @@ export default function AboutPage() {
               
               <div className="flex gap-4 sm:gap-8">
                 {/* Timeline dot */}
-                <div className="flex-shrink-0">
+            
+
+                {/* Experience card */}
+                <div className="flex-1 bg-gray-900/50 border border-gray-800 rounded-xl p-4 sm:p-6 lg:p-8 backdrop-blur-sm hover:border-gray-600 transition-all">
+                  <div className="flex flex-col mb-4 sm:mb-6">
+                    <div className="mb-3 sm:mb-4">
+                   <div className='flex-1 flex flex-row justify-between'>
+                       <h2 className="text-xl sm:text-2xl font-semibold mb-2">{exp.title}</h2>
+                          <div className="flex-shrink-0">
                   <div className={`w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center ${
                     exp.type === 'current' 
                       ? 'bg-gradient-to-r from-green-500 to-green-600 border-4 border-green-400/30' 
@@ -76,12 +84,7 @@ export default function AboutPage() {
                     <Briefcase className={`w-5 h-5 sm:w-6 sm:h-6 ${exp.type === 'current' ? 'text-white' : 'text-gray-400'}`} />
                   </div>
                 </div>
-
-                {/* Experience card */}
-                <div className="flex-1 bg-gray-900/50 border border-gray-800 rounded-xl p-4 sm:p-6 lg:p-8 backdrop-blur-sm hover:border-gray-600 transition-all">
-                  <div className="flex flex-col mb-4 sm:mb-6">
-                    <div className="mb-3 sm:mb-4">
-                      <h2 className="text-xl sm:text-2xl font-semibold mb-2">{exp.title}</h2>
+                   </div>
                       <p className="text-lg sm:text-xl text-gray-300 mb-2">{exp.company}</p>
                       <div className="flex flex-wrap gap-3 sm:gap-4 text-sm text-gray-400">
                         <div className="flex items-center gap-2">
